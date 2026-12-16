@@ -91,7 +91,9 @@ abstract class MollieBase extends AbstractPaymentProvider {
       apiKey: options.apiKey,
       versionStrings: [
         "MedusaJS/" + require("@medusajs/medusa/package.json").version,
-        "VariableVic/" + process.env.npm_package_version,
+        "VariableVic/" +
+          require("@variablevic/mollie-payments-medusa/package.json")
+            .version,
       ],
     });
   }
@@ -495,7 +497,7 @@ abstract class MollieBase extends AbstractPaymentProvider {
       webhookUrl,
       metadata,
       restrictPaymentMethodsToCountry,
-    } = input.data as UpdateParameters & {
+    } = input.data as unknown as UpdateParameters & {
       id: string;
     };
 
